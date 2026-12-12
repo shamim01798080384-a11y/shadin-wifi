@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shadin WiFi</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js"></script>
+<style>
+:root{--bg:#050a18;--p:#0b1430;--p2:#111d42;--l:#1c2a55;--t:#eaf0ff;--m:#8896c0;--b:#3b82f6;--b2:#1d4ed8;--e:#ff6b81}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(800px 400px at 50% -5%,#1d4ed855,transparent),var(--bg);color:var(--t);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;line-height:1.55}
+button,input{font:inherit}.hide{display:none!important}
+.wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
+.card{width:100%;max-width:410px;background:#0b1430dd;border:1px solid #ffffff1a;border-radius:22px;padding:24px;box-shadow:0 20px 60px #0008}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+.logo i{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--b),var(--b2));display:grid;place-items:center;font-style:normal;font-size:22px}
+h3{font-size:20px;margin:16px 0 2px}.sub{color:var(--m);font-size:14px;margin-bottom:8px}
+label{display:block;font-size:13px;color:var(--m);margin:12px 0 5px}
+input{width:100%;background:var(--bg);border:1px solid var(--l);color:var(--t);border-radius:12px;padding:12px 14px;outline:none}
+input:focus{border-color:var(--b)}
+.btn{width:100%;margin-top:16px;border:0;border-radius:12px;padding:13px;background:linear-gradient(135deg,var(--b),var(--b2));color:#fff;font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.6}.btn.g{background:var(--p2);border:1px solid var(--l)}
+.lnk{display:block;text-align:center;margin-top:14px;color:#7db4ff;font-size:14px;cursor:pointer}
+.msg{font-size:13px;margin-top:10px;min-height:18px;color:var(--e)}.msg.ok{color:#5ee0a0}
+.chk{display:flex;gap:9px;margin-top:14px;font-size:13px;color:var(--m)}.chk input{width:18px;height:18px;padding:0}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--l);background:var(--p)}
+.top button{width:auto;margin:0;padding:8px 16px}
+.main{max-width:1000px;margin:0 auto;padding:18px}
+.wal{background:linear-gradient(135deg,var(--b2),#0ea5e9);border-radius:20px;padding:22px;margin:14px 0}
+.wal small{opacity:.85}.wal b{display:block;font-size:34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.st{background:var(--p);border:1px solid var(--l);border-radius:16px;padding:14px}
+.st small{color:var(--m);font-size:13px}.st b{display:block;font-size:24px}
+.box{background:var(--p);border:1px solid var(--l);border-radius:16px;padding:14px;margin-top:14px}
+.box h4{margin-bottom:10px}.ov{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:480px;font-size:14px}
+th{color:var(--m);font-weight:500;text-align:left;padding:8px;border-bottom:1px solid var(--l)}
+td{padding:10px 8px;border-bottom:1px solid var(--l)}
+.tag{padding:2px 10px;border-radius:99px;font-size:12px;background:#3b82f622;color:#8fb6ff}.tag.x{background:#ff6b8122;color:var(--e)}
+.nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.nav button{width:auto;margin:0;padding:8px 14px;white-space:nowrap;background:var(--p2);color:var(--m);border:1px solid var(--l);border-radius:10px;cursor:pointer}
+.nav button.on{background:var(--b);color:#fff;border-color:var(--b)}
+</style></head><body>
+
+<div id="auth" class="wrap hide"><div class="card">
+ <div class="logo"><i>S</i>Shadin WiFi</div>
+
+ <div id="vl">
+  <h3>Login</h3><div class="sub">Sign in to your account</div>
+  <label>Mobile number</label><input id="lp" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX">
+  <label>Password</label><input id="lw" type="password" placeholder="••••••••">
+  <div class="msg" id="lm"></div>
+  <button class="btn" id="lb">Login</button>
+  <a class="lnk" id="tr">Create a new account →</a>
+  <div class="sub" style="text-align:center;margin-top:10px">Forgot your password? Contact support.</div>
+ </div>
+
+ <div id="vr" class="hide">
+  <h3>Create account</h3><div class="sub">Register in one minute</div>
+  <label>Full name</label><input id="rn" placeholder="Your name">
+  <label>Mobile number</label><input id="rp" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX">
+  <label>Address (optional)</label><input id="ra" placeholder="Village / Area">
+  <label>Password (at least 6 characters)</label><input id="rw" type="password">
+  <label>Confirm password</label><input id="rc" type="password">
+  <label class="chk"><input type="checkbox" id="rt"><span>I agree to the Terms and Privacy Policy.</span></label>
+  <div class="msg" id="rm"></div>
+  <button class="btn" id="rb">Register</button>
+  <a class="lnk" id="tl">← Back to login</a>
+ </div>
+</div></div>
+
+<div id="cus" class="hide">
+ <div class="top"><div class="logo"><i>S</i>Shadin WiFi</div><button class="btn g" onclick="out()">Logout</button></div>
+ <div class="main">
+  <h2 id="cg"></h2>
+  <div class="wal"><small>Account balance</small><b id="cb">৳0</b></div>
+  <div class="grid"><div class="st"><small>Active package</small><b style="font-size:18px">None</b></div><div class="st"><small>Expiry</small><b style="font-size:18px">—</b></div><div class="st"><small>Mobile</small><b style="font-size:18px" id="cp"></b></div></div>
+  <div class="box"><h4>Recharge history</h4><div class="sub">No recharges yet</div></div>
+ </div>
+</div>
+
+<div id="adm" class="hide">
+ <div class="top"><div class="logo"><i>S</i>Shadin WiFi · Admin</div><button class="btn g" onclick="out()">Logout</button></div>
+ <div class="main">
+  <div class="nav" id="an"></div>
+  <div id="av"></div>
+ </div>
+</div>
+
+<script>
+var URL_="https://tvnfdzopuvuqbfksrvwc.supabase.co",KEY="sb_publishable_4iz1kro9FDVUFMOIcBfbJA_yQHbyt9Q",EM="@shadinwifi.app";
+var $=function(i){return document.getElementById(i)};
+if(!window.supabase){document.body.innerHTML='<p style="padding:30px">Please check your internet connection and refresh the page.</p>'}
+var sb=window.supabase.createClient(URL_,KEY);
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var okp=function(p){return /^01[3-9]\d{8}$/.test(p)};
+function only(id){["auth","cus","adm"].forEach(function(x){$(x).classList.toggle("hide",x!==id)})}
+function say(id,t,ok){var e=$(id);e.textContent=t;e.className="msg"+(ok?" ok":"")}
+$("tr").onclick=function(){$("vl").classList.add("hide");$("vr").classList.remove("hide")};
+$("tl").onclick=function(){$("vr").classList.add("hide");$("vl").classList.remove("hide")};
+
+async function route(){
+ var s=(await sb.auth.getSession()).data.session;
+ if(!s){only("auth");return}
+ var r=await sb.from("profiles").select("*").eq("id",s.user.id).single();
+ var p=r.data;
+ if(!p){await sb.auth.signOut();only("auth");say("lm","Profile not found. Please try again.");return}
+ if(p.status==="blocked"){await sb.auth.signOut();only("auth");say("lm","Your account is blocked. Please contact support.");return}
+ if(p.role==="admin"){only("adm");admin(0)}
+ else{only("cus");$("cg").textContent="Welcome, "+p.full_name+" 👋";$("cb").textContent="৳"+p.balance;$("cp").textContent=p.phone}
+}
+
+$("lb").onclick=async function(){
+ var p=$("lp").value.trim(),w=$("lw").value;say("lm","");
+ if(!okp(p)){say("lm","Enter a valid mobile number (11 digits)");return}
+ if(!w){say("lm","Enter your password");return}
+ this.disabled=true;
+ var r=await sb.auth.signInWithPassword({email:p+EM,password:w});
+ this.disabled=false;
+ if(r.error){say("lm",/confirm/i.test(r.error.message)?"Email confirmation is still ON in settings (needs fixing)":"Wrong mobile number or password");return}
+ $("lw").value="";route();
+};
+
+$("rb").onclick=async function(){
+ var n=$("rn").value.trim(),p=$("rp").value.trim(),a=$("ra").value.trim(),w=$("rw").value;say("rm","");
+ if(n.length<3){say("rm","Enter your full name");return}
+ if(!okp(p)){say("rm","Enter a valid mobile number (e.g. 017XXXXXXXX)");return}
+ if(w.length<6){say("rm","Password must be at least 6 characters");return}
+ if(w!==$("rc").value){say("rm","Passwords do not match");return}
+ if(!$("rt").checked){say("rm","You must accept the terms");return}
+ this.disabled=true;
+ var r=await sb.auth.signUp({email:p+EM,password:w,options:{data:{full_name:n,address:a}}});
+ this.disabled=false;
+ if(r.error){say("rm",/already|registered/i.test(r.error.message)?"An account with this number already exists":"Error: "+r.error.message);return}
+ if(!r.data.session){say("rm","Account created, but email confirmation is ON so login is blocked.");return}
+ route();
+};
+
+async function out(){await sb.auth.signOut();only("auth")}
+
+var tabs=["Dashboard","Users","Packages","Recharge","PINs","Transactions","Agents","Reports","Settings"];
+async function admin(n){
+ $("an").innerHTML=tabs.map(function(t,i){return '<button class="'+(i===n?"on":"")+'" onclick="admin('+i+')">'+t+'</button>'}).join("");
+ if(n>1){$("av").innerHTML='<div class="box"><h4>'+tabs[n]+'</h4><div class="sub">This section will be built in a later step.</div></div>';return}
+ $("av").innerHTML='<div class="box"><div class="sub">Loading...</div></div>';
+ var r=await sb.from("profiles").select("*").order("created_at",{ascending:false}).limit(200);
+ if(r.error){$("av").innerHTML='<div class="box"><div class="msg">Error: '+esc(r.error.message)+'</div></div>';return}
+ var u=r.data,c=u.filter(function(x){return x.role==="customer"}),h="";
+ if(n===0){
+  var act=c.filter(function(x){return x.status==="active"}).length,tot=c.reduce(function(s,x){return s+Number(x.balance)},0);
+  h='<div class="grid"><div class="st"><small>Total customers</small><b>'+c.length+'</b></div><div class="st"><small>Active</small><b>'+act+'</b></div><div class="st"><small>Blocked</small><b>'+(c.length-act)+'</b></div><div class="st"><small>Total balance</small><b>৳'+tot+'</b></div></div>';
+ }
+ h+='<div class="box"><h4>'+(n?"All users":"Newest customers")+'</h4><div class="ov"><table><tr><th>Name</th><th>Mobile</th><th>Balance</th><th>Role</th><th>Status</th></tr>';
+ (n?u:u.slice(0,8)).forEach(function(x){h+='<tr><td>'+esc(x.full_name)+'</td><td>'+esc(x.phone)+'</td><td>৳'+esc(x.balance)+'</td><td>'+esc(x.role)+'</td><td><span class="tag'+(x.status==="active"?"":" x")+'">'+(x.status==="active"?"Active":"Blocked")+'</span></td></tr>'});
+ h+='</table></div></div>';$("av").innerHTML=h;
+}
+route();
+</script>
+</body></html>
